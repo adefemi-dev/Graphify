@@ -298,12 +298,10 @@ Accumulate nodes/edges/hyperedges across all results and write to `.graphify_sem
 **Step B3 - Collect, cache, and merge**
 
 Wait for all subagents. For each result:
-- Check that `graphify-out/.graphify_chunk_NN.json` exists on disk — this is the success signal
-- If the file exists and contains valid JSON with `nodes` and `edges`, include it and save to cache
-- If the file is missing, the subagent was likely dispatched as read-only (Explore type) — print a warning: "chunk N missing from disk — subagent may have been read-only. Re-run with general-purpose agent." Do not silently skip.
+- If it returned valid JSON with `nodes` and `edges`, include it. The combined result goes in `.graphify_semantic_new.json`, which the scripts below read
 - If a subagent failed or returned invalid JSON, print a warning and skip that chunk - do not abort
 
-If more than half the chunks failed or are missing, stop and tell the user to re-run and ensure `subagent_type="general-purpose"` is used.
+If more than half the chunks failed, stop and tell the user to re-run.
 
 Save new results to cache:
 ```bash
